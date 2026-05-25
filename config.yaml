@@ -1,0 +1,63 @@
+# ============================================================
+# AiAssistor 配置文件
+# ============================================================
+
+# --- DeepSeek API ---
+deepseek:
+  api_key: ""                    # DeepSeek API Key
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-v4-flash"         # deepseek-chat / deepseek-reasoner
+  max_tokens: 2048
+  temperature: 0.7
+  system_prompt: "你是一个友好的桌面AI助手，回答简洁清晰，语气亲切自然。"
+
+# --- 豆包 TTS ---
+doubao:
+  app_id: ""                     # 豆包 App ID
+  access_token: ""               # 豆包 Access Token
+  # 音色类型 (可自行修改)
+  # 参考: https://www.volcengine.com/docs/6561/79823
+  voice_type: "BV700_streaming"  # 默认音色 - 灿灿
+  # 可选音色列表:
+  #   BV001_streaming - 通用女声
+  #   BV002_streaming - 通用男声
+  #   BV700_streaming - 灿灿 (女)
+  #   BV701_streaming - 炀炀 (男)
+  #   BV405_streaming - 甜美少女
+  #   BV406_streaming - 温暖男声
+  #   BV407_streaming - 知性女声
+  #   BV503_streaming - 成熟男声
+  encoding: "mp3"
+  speed_ratio: 1.0
+  volume_ratio: 1.0
+
+# --- 语音唤醒 ---
+wake_word:
+  enabled: true
+  keyword: "hey assistant"       # 唤醒词 (英文效果最佳)
+  # openwakeword 内置模型:
+  #   "alexa", "hey_mycroft", "hey_jarvis", "computer",
+  #   "smart_mirror", "hey google", "ok google"
+  model: "hey_jarvis"
+  sensitivity: 0.5               # 检测灵敏度 0.0 - 1.0
+
+# --- 语音识别 ---
+asr:
+  engine: "whisper"              # whisper (本地) / doubao (云端)
+  model: "small"                 # tiny / base / small / medium / large
+  language: "zh"                 # 识别语言
+  device: "auto"                 # auto / cpu / cuda
+
+# --- UI ---
+ui:
+  theme: "dark"                  # dark / light / system
+  color_theme: "blue"            # blue / green / dark-blue
+  wake_window_size: [120, 120]   # 唤醒窗大小
+  chat_window_size: [800, 600]   # 对话窗大小
+  always_on_top: true            # 悬浮窗置顶
+  opacity: 0.95                  # 窗口不透明度
+
+# --- 快捷键 ---
+hotkeys:
+  toggle_listen: "ctrl+alt+space"
+  show_chat: "ctrl+alt+c"
